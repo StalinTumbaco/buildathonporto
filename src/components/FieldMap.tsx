@@ -21,7 +21,10 @@ export default function FieldMap({ onPolygonChange }: FieldMapProps) {
   const featureGroupRef = useRef<L.FeatureGroup>(null);
   const center = useMemo(() => [-1.0546, -80.4547] as L.LatLngExpression, []);
 
-  function handleCreated(event: { layer: L.Polygon }) {
+  function handleCreated(event: L.DrawEvents.Created) {
+    // `Created` admite otros tipos de capa; el control sólo expone polígonos,
+    // pero mantenemos el guard para que TypeScript y futuros cambios sean seguros.
+    if (!(event.layer instanceof L.Polygon)) return;
     const group = featureGroupRef.current;
     if (!group) return;
     group.clearLayers();
